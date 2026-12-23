@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: kudy-v-kino
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: SECURE_COOKIE
+        value: "1"

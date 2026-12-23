@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Куди в кіно</title>
+<meta name="description" content="Фільми в кінотеатрах України: обери фільм, подивись трейлер і перейди одразу на сайт свого кінотеатру.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234a0d1f'/%3E%3Cpath d='M11 8l14 8-14 8z' fill='%23bfe6ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#films">До фільмів</a>
+
+<header class="top">
+  <a class="logo" href="#top">Куди в кіно</a>
+  <nav aria-label="Розділи">
+    <a href="#films">Фільми</a>
+    <a href="#halls">Кінотеатри</a>
+  </nav>
+  <div class="mine">
+    <label for="city">Місто</label>
+    <select id="city"></select>
+    <select id="hall" aria-label="Мій кінотеатр"></select>
+  </div>
+  <div class="acc">
+    <button type="button" id="cartBtn">Кошик</button>
+    <button type="button" id="userBtn">Увійти</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="house" aria-label="Реклама новинок">
+    <div class="intro">
+      <h1>Обери фільм: дивись онлайн або йди в кінотеатр</h1>
+    </div>
+    <div class="stage">
+      <div class="screen" id="screen" aria-live="off"></div>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="seats" aria-hidden="true"></div>
+  </section>
+
+  <section class="band" id="films">
+    <div class="bar">
+      <div class="tabs" role="group" aria-label="Коли">
+        <button type="button" data-when="now">Зараз у кіно</button>
+        <button type="button" data-when="soon">Скоро</button>
+      </div>
+      <input id="q" type="search" placeholder="Назва, актор або режисер" aria-label="Пошук фільму">
+      <label class="check"><input id="kids" type="checkbox"> Можна з дітьми</label>
+    </div>
+    <div class="chips" id="genres" role="group" aria-label="Жанр"></div>
+    <p class="status" id="status" role="status"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="band lobby" id="halls">
+    <h2>Кінотеатри <span id="hallsCity"></span></h2>
+    <p>Натисни на кінотеатр, щоб відкрити його сайт із розкладом.</p>
+    <div class="tickets" id="tickets"></div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <p><b>Куди в кіно</b> допомагає обрати фільм. Справжні сеанси, ціни та місця показує сайт кінотеатру.</p>
+  <p>Ціни, розклад сеансів і квитки на цьому сайті тестові: гроші не списуються, а квиток не дає права на вхід.</p>
+  <p>Дати прем'єр і посилання звірено <span id="checked"></span>. Прем'єри іноді переносять. Обкладинки й трейлери належать правовласникам, відтворює їх YouTube.</p>
+</footer>
+
+<dialog id="film" aria-labelledby="filmTitle"><div id="filmBody"></div></dialog>
+
+<dialog id="cinema" aria-labelledby="cinemaTitle">
+  <header><h2 id="cinemaTitle"></h2><button type="button" class="close" data-cinemaclose aria-label="Закрити">×</button></header>
+  <div id="cinemaBox"></div>
+  <p id="cinemaNote" role="status"></p>
+</dialog>
+
+<dialog id="shop" aria-labelledby="shopTitle">
+  <button type="button" class="close" data-shopclose aria-label="Закрити">×</button>
+  <div id="shopBody"></div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="shop.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
